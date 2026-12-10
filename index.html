@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta Fácil - Movilidad Sencilla</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- Barra superior fija (30% color secundario azul #1E3A8A) -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🧭</span>
+        <span class="brand-name">Ruta Fácil</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Perfiles de ruta">
+        <button
+          type="button"
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="vista-corredores"
+          data-target="vista-corredores">
+          🏃 Corredores
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="vista-equipaje"
+          data-target="vista-equipaje">
+          👶 Coches y Equipaje
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="vista-abuelos"
+          data-target="vista-abuelos">
+          👴 Adultos Mayores
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- =========================================================
+         PANTALLA 1: CORREDORES (Rutas a puntos no habituales)
+         ========================================================= -->
+    <section id="vista-corredores" class="view-section active" role="tabpanel">
+      <div class="section-header">
+        <h1>Rutas para Corredores</h1>
+        <p class="subtitle">Calcula caminos seguros hacia parques, senderos y puntos sin dirección exacta.</p>
+      </div>
+
+      <!-- Tarjetas con datos clave antes de entrar -->
+      <div class="kpi-grid" aria-label="Datos clave de la ruta">
+        <article class="kpi-card">
+          <span class="kpi-emoji" aria-hidden="true">⏱️</span>
+          <div>
+            <span class="kpi-label">Tiempo estimado</span>
+            <strong class="kpi-value" id="v1-tiempo">38 min</strong>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-emoji" aria-hidden="true">⛰️</span>
+          <div>
+            <span class="kpi-label">Distancia y subida</span>
+            <strong class="kpi-value" id="v1-distancia">6.5 km • Suave</strong>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-emoji" aria-hidden="true">💧</span>
+          <div>
+            <span class="kpi-label">Disponibilidad agua</span>
+            <strong class="kpi-value" id="v1-agua">3 bebederos activos</strong>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tarjeta "Sugerido por IA" -->
+      <article class="card ai-card" aria-labelledby="ai-title-v1">
+        <div class="ai-badge">✨ Sugerido por IA</div>
+        <h2 id="ai-title-v1" class="card-title" id="v1-ruta-nombre">Circuito Mirador del Bosque</h2>
+        <p class="ai-reason" id="v1-ia-explicacion">
+          Te recomendamos este camino porque conecta senderos de tierra firme sin cruces de autos, tiene buena sombra y cuenta con 3 puntos de agua abiertos en este horario.
+        </p>
+
+        <div class="ai-actions">
+          <button type="button" id="btn-ia-aceptar" class="btn-outline-success">✅ Aceptar</button>
+          <button type="button" id="btn-ia-editar" class="btn-outline">✏️ Editar</button>
+          <button type="button" id="btn-ia-manual" class="btn-outline">🔍 Ver búsqueda manual</button>
+        </div>
+
+        <div id="v1-ia-feedback" class="inline-feedback hidden" role="status"></div>
+
+        <!-- Panel desplegable: Editar ruta -->
+        <form id="panel-editar-v1" class="sub-panel hidden">
+          <h3>Personalizar tu ruta de carrera</h3>
+          <div class="form-group">
+            <label for="input-punto-v1">Punto de destino (parque o sendero)</label>
+            <input type="text" id="input-punto-v1" value="Circuito Mirador del Bosque" required>
+          </div>
+          <div class="form-group">
+            <label for="select-distancia-v1">Distancia que deseas correr</label>
+            <select id="select-distancia-v1">
+              <option value="3.5 km • Plana|20 min|2 bebederos activos">3.5 km (Carrera corta - 20 min)</option>
+              <option value="6.5 km • Suave|38 min|3 bebederos activos" selected>6.5 km (Ritmo medio - 38 min)</option>
+              <option value="10 km • Moderada|58 min|4 bebederos activos">10 km (Fondo largo - 58 min)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-secondary">Guardar cambios</button>
+        </form>
+
+        <!-- Panel desplegable: Búsqueda manual -->
+        <div id="panel-manual-v1" class="sub-panel hidden">
+          <h3>Elige un punto no habitual manualmente</h3>
+          <div class="manual-list">
+            <button type="button" class="manual-item" data-nombre="Sendero Río Verde (Entrada Norte)" data-tiempo="28 min" data-dist="4.8 km • Plana" data-agua="2 bebederos activos">
+              <strong>🌲 Sendero Río Verde (Entrada Norte)</strong>
+              <span>4.8 km • Camino de tierra plana sin tráfico</span>
+            </button>
+            <button type="button" class="manual-item" data-nombre="Colina Las Lomas (Mirador Alto)" data-tiempo="45 min" data-dist="7.2 km • Subida alta" data-agua="2 bebederos activos">
+              <strong>⛰️ Colina Las Lomas (Mirador Alto)</strong>
+              <span>7.2 km • Ideal para entrenar subidas</span>
+            </button>
+            <button type="button" class="manual-item" data-nombre="Circuito Laguna del Parque" data-tiempo="32 min" data-dist="5.5 km • Plana" data-agua="4 bebederos activos">
+              <strong>🌊 Circuito Laguna del Parque</strong>
+              <span>5.5 km • Pista iluminada y 4 puntos de agua</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 Funcionalidades principales de Pantalla 1 -->
+      <article class="card">
+        <h2 class="card-title">¿Qué incluye esta ruta?</h2>
+        <ul class="feature-list">
+          <li><span class="feat-icon">📍</span> <strong>Puntos sin dirección exacta:</strong> Llega directo a entradas de parques, senderos y miradores.</li>
+          <li><span class="feat-icon">👟</span> <strong>Aviso de suelo y subidas:</strong> Conoce antes de salir si hay tierra, pasto o pendientes.</li>
+          <li><span class="feat-icon">💡</span> <strong>Hidratación y luz:</strong> Muestra bebederos abiertos y tramos bien iluminados.</li>
+        </ul>
+      </article>
+
+      <!-- Botón principal que se deshabilita + Mensaje verde de confirmación -->
+      <div class="cta-block">
+        <button type="button" id="btn-iniciar-v1" class="btn-primary btn-full">
+          🏃 Iniciar ruta ahora
+        </button>
+        <div id="msg-verde-v1" class="alert-success hidden" role="status" aria-live="polite">
+          ✅ <strong>¡Ruta iniciada con éxito!</strong> Tu recorrido está activo en el celular. ¡Buen entrenamiento!
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: COCHES DE BEBÉ Y EQUIPAJE GRANDE
+         ========================================================= -->
+    <section id="vista-equipaje" class="view-section" role="tabpanel" hidden>
+      <div class="section-header">
+        <h1>Coches de Bebé y Equipaje Grande</h1>
+        <p class="subtitle">Caminos sin escaleras, con rampas anchas y espacio amplio para viajar cómodo.</p>
+      </div>
+
+      <!-- Recuadro de alerta visible con requisitos o restricciones antes de confirmar -->
+      <div class="alert-warning" role="alert">
+        <span class="alert-icon" aria-hidden="true">⚠️</span>
+        <div>
+          <strong>Requisito importante antes de confirmar:</strong>
+          <p>El ascensor de la salida Sur está en mantenimiento hoy. Debes ingresar por el <strong>Acceso Norte</strong>, que cuenta con rampa continua y puertas anchas (mínimo 1.20 m para coche doble o maleta grande).</p>
+        </div>
+      </div>
+
+      <!-- 3 Funcionalidades de Pantalla 2 -->
+      <article class="card">
+        <h2 class="card-title">Comodidades verificadas en tu recorrido</h2>
+        <ul class="feature-list">
+          <li><span class="feat-icon">🛗</span> <strong>Ascensores y rampas activas:</strong> Revisamos que todos los elevadores del camino funcionen hoy.</li>
+          <li><span class="feat-icon">🚌</span> <strong>Transporte de piso bajo:</strong> Unidades sin escalones al subir y con zona reservada para coches o maletas.</li>
+          <li><span class="feat-icon">🚪</span> <strong>Pasos sin obstáculos:</strong> Evitamos torniquetes estrechos, puentes peatonales y aceras rotas.</li>
+        </ul>
+      </article>
+
+      <!-- Bloque simulado de Asistente IA con 2 preguntas rápidas clicables -->
+      <article class="card ai-card" aria-labelledby="ai-title-v2">
+        <div class="ai-badge">🤖 Asistente IA</div>
+        <h2 id="ai-title-v2" class="card-title">¿Tienes dudas sobre el espacio o el acceso?</h2>
+        <p class="helper-text">Toca una pregunta rápida para ver la respuesta al instante:</p>
+
+        <div class="quick-questions">
+          <button type="button" class="question-chip" data-answer="Sí. Los buses de esta línea tienen puerta central ancha (1.30 m) al nivel de la vereda y un espacio reservado sin asientos para llevar un coche de bebé abierto o dos maletas grandes.">
+            💬 ¿Cabe un coche doble de bebé en el transporte de esta ruta?
+          </button>
+          <button type="button" class="question-chip" data-answer="Si algún ascensor falla durante tu viaje, a 40 metros del Acceso Norte hay una rampa techada de pendiente suave que conecta directo con el andén sin ningún escalón.">
+            💬 ¿Hay camino sin escaleras si falla un ascensor?
+          </button>
+        </div>
+
+        <div id="ai-respuesta-v2" class="ai-answer-box hidden" role="status" aria-live="polite"></div>
+      </article>
+
+      <!-- Confirmación manual antes de guardar + Botón secundario compartir -->
+      <article class="card confirm-card">
+        <div class="checkbox-row">
+          <input type="checkbox" id="check-restriccion-v2">
+          <label for="check-restriccion-v2">
+            Confirmo que leí el aviso del <strong>Acceso Norte</strong> y las medidas permitidas para mi coche o equipaje.
+          </label>
+        </div>
+
+        <div id="error-check-v2" class="alert-error hidden" role="alert">
+          ⚠️ Por favor, marca la casilla de arriba para confirmar que leíste el aviso antes de guardar.
+        </div>
+
+        <div class="actions-stack">
+          <button type="button" id="btn-guardar-v2" class="btn-primary btn-full">
+            💾 Confirmar y guardar ruta accesible
+          </button>
+
+          <button type="button" id="btn-compartir-v2" class="btn-secondary btn-full">
+            🔗 Compartir enlace con acompañante
+          </button>
+        </div>
+
+        <div id="msg-guardado-v2" class="alert-success hidden" role="status" aria-live="polite">
+          ✅ <strong>¡Ruta guardada!</strong> Tu recorrido sin escaleras ya está listo en tus favoritos.
+        </div>
+
+        <div id="msg-copiado-v2" class="alert-info hidden" role="status" aria-live="polite">
+          📋 <strong>¡Enlace copiado!</strong> Ya puedes pegarlo y enviarlo por mensaje a quien te acompaña.
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: ADULTOS MAYORES (Diseño simple, letra y botones grandes)
+         ========================================================= -->
+    <section id="vista-abuelos" class="view-section senior-mode" role="tabpanel" hidden>
+      <!-- Indicador claro de paso -->
+      <div class="step-header">
+        <span id="indicador-paso-v3" class="step-indicator">Paso 1 de 2</span>
+      </div>
+
+      <!-- PASO 1 DE 2: Chat de voz y botones grandes -->
+      <div id="abuelos-paso-1">
+        <h1 class="senior-title">¿A dónde quieres ir hoy?</h1>
+        <p class="senior-text">
+          Toca el botón naranja y di en voz alta el lugar al que vas. Te llevaremos por el camino más corto y fácil.
+        </p>
+
+        <button type="button" id="btn-voz-v3" class="btn-voice-giant">
+          <span class="voice-icon" aria-hidden="true">🎤</span>
+          <span>Buscar por voz</span>
+        </button>
+
+        <!-- Caja simulada de escucha y chat de voz -->
+        <div id="voz-chat-box" class="voice-chat-box hidden" aria-live="polite">
+          <div id="voz-escuchando" class="voice-listening">
+            🎙️ Escuchando... habla despacio, te estamos oyendo.
+          </div>
+
+          <div id="voz-resultado" class="hidden">
+            <div class="chat-bubble user-bubble">
+              <span class="bubble-label">🗣️ Tú dijiste:</span>
+              <p id="texto-reconocido-v3" class="recognized-text">
+                "Quiero ir al Centro de Salud San José sin caminar mucho"
+              </p>
+            </div>
+
+            <div class="chat-bubble bot-bubble">
+              <span class="bubble-label">🧭 Ruta Fácil responde:</span>
+              <p id="respuesta-voz-v3">
+                Encontré un bus directo que te deja en la puerta del <strong>Centro de Salud San José</strong>. Solo caminas media cuadra plana.
+              </p>
+            </div>
+
+            <p class="senior-question">¿Es correcto este destino?</p>
+
+            <div class="senior-confirm-grid">
+              <button type="button" id="btn-voz-confirmar" class="btn-senior-confirm">
+                ✅ Confirmar
+              </button>
+              <button type="button" id="btn-voz-corregir" class="btn-senior-edit">
+                ✏️ Corregir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de corrección rápida (si toca "Corregir") -->
+        <div id="panel-corregir-v3" class="senior-correct-panel hidden">
+          <h2 class="senior-subtitle">Elige tu destino o vuelve a hablar:</h2>
+          <div class="senior-dest-list">
+            <button type="button" class="btn-senior-dest" data-destino="Centro de Salud San José" data-detalle="Bus directo que te deja frente a la entrada principal. Caminata de solo 40 metros sin gradas.">
+              🏥 Centro de Salud San José
+            </button>
+            <button type="button" class="btn-senior-dest" data-destino="Farmacia La Salud" data-detalle="Camino plano por vereda ancha con sombra. Llegas en 8 minutos caminando despacio.">
+              💊 Farmacia La Salud
+            </button>
+            <button type="button" class="btn-senior-dest" data-destino="Plaza Mayor y Banco" data-detalle="Paradero a pocos pasos de tu casa y bajada frente a la plaza con bancas para descansar.">
+              🌳 Plaza Mayor y Banco
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASO 2 DE 2: Confirmación final clara en letra grande -->
+      <div id="abuelos-paso-2" class="hidden">
+        <div class="senior-success-card">
+          <span class="big-check" aria-hidden="true">✅</span>
+          <h1 class="senior-title">¡Tu camino está listo!</h1>
+          <p class="senior-dest-confirmed" id="destino-final-v3">Destino: Centro de Salud San José</p>
+
+          <div class="senior-steps-box">
+            <p id="instruccion-final-v3" class="senior-text">
+              Bus directo que te deja frente a la entrada principal. Caminata de solo 40 metros sin gradas.
+            </p>
+            <p class="senior-reassure">
+              🔔 Te avisaremos con voz alta cuando falte una parada para bajar.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mensaje de estado para Volver / Cancelar -->
+      <div id="msg-estado-v3" class="senior-notice hidden" role="status" aria-live="polite"></div>
+
+      <!-- Botones siempre visibles: Volver y Cancelar -->
+      <div class="senior-bottom-bar" aria-label="Controles de navegación">
+        <button type="button" id="btn-volver-v3" class="btn-senior-nav">
+          ⬅️ Volver
+        </button>
+        <button type="button" id="btn-cancelar-v3" class="btn-senior-nav btn-senior-cancel">
+          ✖️ Cancelar
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
